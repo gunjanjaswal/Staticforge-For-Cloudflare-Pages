@@ -104,7 +104,7 @@ class SFORGE_Settings {
 			'title'   => __( 'Quick Start', 'staticforge-for-cloudflare-pages' ),
 			'content' => sprintf(
 				/* translators: %s: URL of the full Setup Guide page. */
-				__( '<p><strong>Five steps to first deploy:</strong></p><ol><li>Create a Cloudflare Pages project in <em>Direct Upload</em> mode (note the slug, e.g. <code>mysite</code>).</li><li>Create an API Token with <code>Account &middot; Cloudflare Pages &middot; Edit</code>.</li><li>Copy your Account ID from the CF dashboard sidebar.</li><li>Fill the fields on this page &rarr; Save &rarr; <em>Test Connection</em>.</li><li>Click <em>Rebuild + Deploy Now</em> &rarr; watch the activity log.</li></ol><p>Full walkthrough: <a href="%s">Setup Guide</a></p>', 'staticforge-for-cloudflare-pages' ),
+				__( '<p><strong>Five steps to first deploy:</strong></p><ol><li>Create a Cloudflare Pages project in <em>Direct Upload</em> mode (note the slug, e.g. <code>mysite</code>).</li><li>Create an API Token with <code>Account &middot; Cloudflare Pages &middot; Edit</code>.</li><li>Copy your Account ID from the CF dashboard sidebar.</li><li>Fill the fields on this page &rarr; Save &rarr; <em>Test Connection</em>.</li><li>Click <em>Full Rebuild + Deploy</em> &rarr; watch the activity log.</li></ol><p>Full walkthrough: <a href="%s">Setup Guide</a></p>', 'staticforge-for-cloudflare-pages' ),
 				esc_url( $help_url )
 			),
 		] );
@@ -200,6 +200,7 @@ class SFORGE_Settings {
 		$out['extra_paths']        = SFORGE_Extra_Assets::sanitize_list( preg_split( '/[\r\n]+/', (string) ( $in['extra_paths'] ?? '' ) ) );
 		$out['redirect_pages_dev'] = ! empty( $in['redirect_pages_dev'] ) ? 1 : 0;
 		$out['security_headers']   = ! empty( $in['security_headers'] ) ? 1 : 0;
+		$out['export_404']         = ! empty( $in['export_404'] ) ? 1 : 0;
 
 		// Form handler config. Secrets (the email-provider key, Turnstile secret) are
 		// never part of this form — they are submitted straight to the deploy handler

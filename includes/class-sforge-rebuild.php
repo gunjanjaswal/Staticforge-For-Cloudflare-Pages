@@ -193,6 +193,10 @@ class SFORGE_Rebuild {
 			}
 		}
 
+		// Rendered ahead of the pages so any upload or font it references is
+		// collected and bundled along with theirs.
+		$keep_404 = $this->write_404_page( $store, $renderer, $full );
+
 		$targets = array_values( array_unique( $targets ) );
 		if ( empty( $targets ) ) {
 			// Still worth continuing: the sitemap may have moved on, a post may have
@@ -214,7 +218,11 @@ class SFORGE_Rebuild {
 		$this->write_seo_files( $store, $urls );
 		$this->write_headers_file( $store );
 
-		$store->prune_html( array_keys( $expected ), $full );
+		$keep = array_keys( $expected );
+		if ( $keep_404 ) {
+			$keep[] = '404.html';
+		}
+		$store->prune_html( $keep, $full );
 
 		// pages.dev → canonical-host redirect is handled by a small JS snippet
 		// injected into every page by SFORGE_Renderer::inject_pages_dev_redirect().
@@ -275,6 +283,41 @@ class SFORGE_Rebuild {
 		}
 
 		SFORGE_Logger::log( "Render complete: {$ok} ok, {$fail} failed." );
+	}
+
+	/**
+	 * Export the theme's 404 template as a top-level 404.html.
+	 *
+	 * Cloudflare Pages treats a project with no top-level 404.html as a
+	 * single-page app and answers every unknown URL with the homepage and a 200,
+	 * which search engines index as duplicate content. With a 404.html present it
+	 * serves that file with a real 404 status instead.
+	 *
+	 * Re-rendered on every full rebuild, and on a partial one only when the file
+	 * is missing. A failed render is logged and skipped; any previous copy stays.
+	 *
+	 * @return bool True when 404.html should be kept in the mirror.
+	 */
+	protected function write_404_page( SFORGE_Export_Store $store, SFORGE_Renderer $renderer, $full ) {
+		if ( ! (int) SFORGE_Settings::get( 'export_404', 1 ) ) {
+			return false;
+		}
+
+		if ( $full || ! $store->exists( '404.html' ) ) {
+			// A random slug no real page can have, so WordPress answers with the 404 template.
+			$url  = home_url( '/sforge-404-' . strtolower( wp_generate_password( 12, false ) ) . '/' );
+			$html = $renderer->render_not_found_url( $url );
+			if ( is_wp_error( $html ) ) {
+				SFORGE_Logger::log( '404.html skipped, the 404 page could not be rendered: ' . $html->get_error_message(), 'warn' );
+			} elseif ( $store->write( '404.html', $html ) ) {
+				SFORGE_Logger::log( 'Wrote 404.html from the theme\'s 404 template.' );
+			} else {
+				SFORGE_Logger::log( 'Could not write 404.html to the export folder.', 'warn' );
+			}
+			unset( $html );
+		}
+
+		return $store->exists( '404.html' );
 	}
 
 	/**

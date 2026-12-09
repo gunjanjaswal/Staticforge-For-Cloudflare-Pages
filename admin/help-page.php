@@ -104,7 +104,7 @@ $settings_url = admin_url( 'admin.php?page=sforge' );
 	<section class="sforge-card sforge-card-pink" id="sforge-step5">
 		<h2><span class="sforge-num">5</span> <?php esc_html_e( 'First deploy', 'staticforge-for-cloudflare-pages' ); ?></h2>
 		<ol>
-			<li><?php echo wp_kses_post( __( 'Click <strong>Rebuild + Deploy Now</strong>.', 'staticforge-for-cloudflare-pages' ) ); ?></li>
+			<li><?php echo wp_kses_post( __( 'Click <strong>Full Rebuild + Deploy</strong>.', 'staticforge-for-cloudflare-pages' ) ); ?></li>
 			<li><?php esc_html_e( 'The activity log refreshes live. Expected sequence:', 'staticforge-for-cloudflare-pages' ); ?>
 				<ul>
 					<li><code>Full rebuild started</code></li>
@@ -140,7 +140,7 @@ $settings_url = admin_url( 'admin.php?page=sforge' );
 				</table>
 			</li>
 			<li><?php echo wp_kses_post( __( 'Add a CF Bulk Redirect <code>www.example.com/*</code> &rarr; <code>https://example.com/$1</code> 301.', 'staticforge-for-cloudflare-pages' ) ); ?></li>
-			<li><?php echo wp_kses_post( __( 'Update plugin\'s <em>Public Site URL</em> to the final domain &rarr; Save &rarr; <strong>Rebuild + Deploy Now</strong> &mdash; canonicals + sitemap entries now point to the live domain.', 'staticforge-for-cloudflare-pages' ) ); ?></li>
+			<li><?php echo wp_kses_post( __( 'Update plugin\'s <em>Public Site URL</em> to the final domain &rarr; Save &rarr; <strong>Full Rebuild + Deploy</strong> &mdash; canonicals + sitemap entries now point to the live domain.', 'staticforge-for-cloudflare-pages' ) ); ?></li>
 		</ol>
 	</section>
 
@@ -173,7 +173,7 @@ $settings_url = admin_url( 'admin.php?page=sforge' );
 			</li>
 			<li><?php echo wp_kses_post( __( 'Click <strong>Deploy</strong>.', 'staticforge-for-cloudflare-pages' ) ); ?></li>
 			<li><?php echo wp_kses_post( __( 'Worker &rarr; <strong>Settings</strong> &rarr; <strong>Triggers</strong> &rarr; <strong>Add route</strong>: <code>example.com/wp-content/*</code> (and add a second route for <code>www.example.com/wp-content/*</code> if you serve both).', 'staticforge-for-cloudflare-pages' ) ); ?></li>
-			<li><?php echo wp_kses_post( __( 'In the plugin: tick <strong>Export Scope &rarr; Rewrite <code>/wp-content/</code> URLs</strong> &rarr; Save &rarr; <strong>Rebuild + Deploy Now</strong>.', 'staticforge-for-cloudflare-pages' ) ); ?></li>
+			<li><?php echo wp_kses_post( __( 'In the plugin: tick <strong>Export Scope &rarr; Rewrite <code>/wp-content/</code> URLs</strong> &rarr; Save &rarr; <strong>Full Rebuild + Deploy</strong>.', 'staticforge-for-cloudflare-pages' ) ); ?></li>
 		</ol>
 
 		<h3><?php echo wp_kses_post( __( 'Option B &mdash; Nginx / Apache reverse proxy', 'staticforge-for-cloudflare-pages' ) ); ?></h3>
@@ -194,7 +194,7 @@ location /wp-content/ {
 		<h3><?php esc_html_e( 'Verify', 'staticforge-for-cloudflare-pages' ); ?></h3>
 		<ol>
 			<li><?php echo wp_kses_post( __( '<code>curl -I https://example.com/wp-content/uploads/<em>any-file</em>.jpg</code> &rarr; expect HTTP 200 with image content-type.', 'staticforge-for-cloudflare-pages' ) ); ?></li>
-			<li><?php esc_html_e( 'Rebuild + Deploy Now.', 'staticforge-for-cloudflare-pages' ); ?></li>
+			<li><?php esc_html_e( 'Full Rebuild + Deploy.', 'staticforge-for-cloudflare-pages' ); ?></li>
 			<li><?php echo wp_kses_post( __( 'View source of any deployed post &rarr; <code>og:image</code>, JSON-LD <code>image</code>/<code>logo</code>, and <code>&lt;img src&gt;</code> all reference your live host (<code>example.com</code>), not the dashboard.', 'staticforge-for-cloudflare-pages' ) ); ?></li>
 		</ol>
 
@@ -307,7 +307,7 @@ define( 'WP_SITEURL', 'https://dashboard.example.com' );</code></pre>
 
 		<h3><?php esc_html_e( 'Rebuild won\'t start or won\'t finish', 'staticforge-for-cloudflare-pages' ); ?></h3>
 		<dl class="sforge-faq">
-			<dt><?php esc_html_e( '"Rebuild + Deploy Now" or auto-deploy does nothing — no new log lines', 'staticforge-for-cloudflare-pages' ); ?></dt>
+			<dt><?php esc_html_e( '"Full Rebuild + Deploy" or auto-deploy does nothing — no new log lines', 'staticforge-for-cloudflare-pages' ); ?></dt>
 			<dd><?php echo wp_kses_post( __( 'The rebuild runs on a WordPress scheduled event a few seconds after you click, so it depends on <strong>WP-Cron</strong>. If <code>DISABLE_WP_CRON</code> is defined, or the site gets almost no traffic, the event may never fire — you\'ll see <code>Full rebuild queued (manual).</code> but never <code>Full rebuild started.</code> Fixes: load any front-end page to nudge WP-Cron, or run a real system cron hitting <code>wp-cron.php</code> every minute.', 'staticforge-for-cloudflare-pages' ) ); ?></dd>
 
 			<dt><code>No URLs to export. Check post type / scope settings.</code></dt>
@@ -332,22 +332,22 @@ define( 'WP_SITEURL', 'https://dashboard.example.com' );</code></pre>
 			<dd><?php echo wp_kses_post( __( 'Cloudflare Pages rejects any single file above <strong>25&nbsp;MiB</strong>. The plugin now catches these before the upload, names the file in the log, leaves it out, and deploys everything else. Host the file externally (Cloudflare R2, an object store, a CDN) and link to it, or shrink it below 25&nbsp;MiB.', 'staticforge-for-cloudflare-pages' ) ); ?></dd>
 
 			<dt><code>Asset upload failed: HTTP 4xx/5xx ...</code></dt>
-			<dd><?php echo wp_kses_post( __( 'Cloudflare rejected the upload. The log quotes the HTTP status when Cloudflare returns no structured error (older builds showed a bare <code>unknown</code>). <code>HTTP 413</code> means a file too large got through; a 5xx or a timeout on a big batch is usually transient &mdash; re-run <strong>Rebuild + Deploy Now</strong>.', 'staticforge-for-cloudflare-pages' ) ); ?></dd>
+			<dd><?php echo wp_kses_post( __( 'Cloudflare rejected the upload. The log quotes the HTTP status when Cloudflare returns no structured error (older builds showed a bare <code>unknown</code>). <code>HTTP 413</code> means a file too large got through; a 5xx or a timeout on a big batch is usually transient &mdash; re-run <strong>Full Rebuild + Deploy</strong>.', 'staticforge-for-cloudflare-pages' ) ); ?></dd>
 
 			<dt><code>Deployment failed: ...</code></dt>
 			<dd><?php echo wp_kses_post( __( 'A Cloudflare-side rejection; the exact reason is quoted in the log. Common cause: more than <strong>20,000 files</strong> in one deployment (CF Pages free-tier limit). Trim Export Scope, or split a very large site.', 'staticforge-for-cloudflare-pages' ) ); ?></dd>
 
 			<dt><code>check-missing failed: ...</code></dt>
-			<dd><?php echo wp_kses_post( __( 'A transient Cloudflare API hiccup or a token problem mid-deploy. Re-run <strong>Rebuild + Deploy Now</strong>; if it persists, re-test the connection — the token may have been revoked.', 'staticforge-for-cloudflare-pages' ) ); ?></dd>
+			<dd><?php echo wp_kses_post( __( 'A transient Cloudflare API hiccup or a token problem mid-deploy. Re-run <strong>Full Rebuild + Deploy</strong>; if it persists, re-test the connection — the token may have been revoked.', 'staticforge-for-cloudflare-pages' ) ); ?></dd>
 
 			<dt><?php echo wp_kses_post( __( 'A page is huge (tens of MB) and blows past the 25&nbsp;MiB limit &mdash; Elementor especially', 'staticforge-for-cloudflare-pages' ) ); ?></dt>
-			<dd><?php echo wp_kses_post( __( 'Almost always a missing stylesheet that <strong>soft-404s</strong>: instead of a real 404, the server returns the homepage with a <code>200 OK</code> status. With <strong>Inline CSS</strong> on, the plugin asks for that file expecting CSS, gets a whole HTML page, and embeds it into a <code>&lt;style&gt;</code> block &mdash; a few of those and the page balloons into the tens of MB. The usual culprit is Elementor\'s cached Google Fonts (<code>wp-content/uploads/elementor/google-fonts/css/roboto-&lt;host&gt;.css</code>), which goes missing when that cache was generated under a different hostname (common after a migration or when the dashboard is on a subdomain). Since 1.8.4 the plugin refuses to inline a response that comes back as HTML, so the bloat is fixed. To also restore the fonts, go to <strong>Elementor &rarr; Tools &rarr; Regenerate CSS &amp; Data</strong>, then <strong>Rebuild + Deploy Now</strong>.', 'staticforge-for-cloudflare-pages' ) ); ?></dd>
+			<dd><?php echo wp_kses_post( __( 'Almost always a missing stylesheet that <strong>soft-404s</strong>: instead of a real 404, the server returns the homepage with a <code>200 OK</code> status. With <strong>Inline CSS</strong> on, the plugin asks for that file expecting CSS, gets a whole HTML page, and embeds it into a <code>&lt;style&gt;</code> block &mdash; a few of those and the page balloons into the tens of MB. The usual culprit is Elementor\'s cached Google Fonts (<code>wp-content/uploads/elementor/google-fonts/css/roboto-&lt;host&gt;.css</code>), which goes missing when that cache was generated under a different hostname (common after a migration or when the dashboard is on a subdomain). Since 1.8.4 the plugin refuses to inline a response that comes back as HTML, so the bloat is fixed. To also restore the fonts, go to <strong>Elementor &rarr; Tools &rarr; Regenerate CSS &amp; Data</strong>, then <strong>Full Rebuild + Deploy</strong>.', 'staticforge-for-cloudflare-pages' ) ); ?></dd>
 		</dl>
 
 		<h3><?php esc_html_e( 'Live site looks wrong', 'staticforge-for-cloudflare-pages' ); ?></h3>
 		<dl class="sforge-faq">
 			<dt><?php echo wp_kses_post( __( 'Images broken on the live site (or only <em>some</em> show)', 'staticforge-for-cloudflare-pages' ) ); ?></dt>
-			<dd><?php echo wp_kses_post( __( 'By default <code>/wp-content/*</code> URLs (including uploads) keep pointing at your WordPress origin, so the origin must be reachable over HTTPS with a valid cert — proxy that subdomain through Cloudflare (orange cloud) so CF serves a fresh edge cert. If your host blocks Cloudflare (<code>520</code> / <code>522</code> on uploads), tick <strong>Bundle <code>/wp-content/uploads/</code> into deploy</strong> so images ship inside the deploy. If only <em>some</em> broke right after a cutover, it\'s usually a stale deploy plus a wrong <strong>Site Address</strong> (see <em>Login &amp; DNS cutover</em> above) — fix that, then Rebuild + Deploy Now.', 'staticforge-for-cloudflare-pages' ) ); ?></dd>
+			<dd><?php echo wp_kses_post( __( 'By default <code>/wp-content/*</code> URLs (including uploads) keep pointing at your WordPress origin, so the origin must be reachable over HTTPS with a valid cert — proxy that subdomain through Cloudflare (orange cloud) so CF serves a fresh edge cert. If your host blocks Cloudflare (<code>520</code> / <code>522</code> on uploads), tick <strong>Bundle <code>/wp-content/uploads/</code> into deploy</strong> so images ship inside the deploy. If only <em>some</em> broke right after a cutover, it\'s usually a stale deploy plus a wrong <strong>Site Address</strong> (see <em>Login &amp; DNS cutover</em> above) — fix that, then Full Rebuild + Deploy.', 'staticforge-for-cloudflare-pages' ) ); ?></dd>
 
 			<dt><?php echo wp_kses_post( __( '<code>&lt;project&gt;.pages.dev</code> doesn\'t redirect to my domain', 'staticforge-for-cloudflare-pages' ) ); ?></dt>
 			<dd><?php echo wp_kses_post( __( 'The redirect is a client-side JS snippet (the Direct Upload API can\'t run <code>_worker.js</code> / Functions), so <code>curl -I</code> won\'t show it — test in a real browser. It only fires when <strong>Public Site URL</strong> is a real domain (not a <code>.pages.dev</code> URL) and the <strong>Redirect *.pages.dev to live host</strong> toggle is on.', 'staticforge-for-cloudflare-pages' ) ); ?></dd>

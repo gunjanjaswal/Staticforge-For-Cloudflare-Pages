@@ -65,6 +65,27 @@ class SFORGE_Renderer {
 	}
 
 	public function render_url( $url ) {
+		return $this->fetch_and_process( $url, 200 );
+	}
+
+	/**
+	 * Render a URL that is expected to answer 404, such as a made-up path used
+	 * to capture the theme's 404 template. Same post-processing as render_url();
+	 * anything other than a 404 (a redirect to the homepage, a 200 catch-all)
+	 * comes back as a WP_Error so it is never saved as the 404 page.
+	 */
+	public function render_not_found_url( $url ) {
+		return $this->fetch_and_process( $url, 404 );
+	}
+
+	/**
+	 * Fetch a URL, require the given HTTP status, and post-process the HTML.
+	 *
+	 * @param string $url           Absolute URL to render.
+	 * @param int    $expected_code Status code the response must carry.
+	 * @return string|WP_Error
+	 */
+	protected function fetch_and_process( $url, $expected_code ) {
 		list( $fetch_url, $extra_headers ) = self::localize_request( $url );
 		$resp = wp_remote_get( $fetch_url, [
 			'timeout'     => 45,
@@ -79,7 +100,7 @@ class SFORGE_Renderer {
 			return $resp;
 		}
 		$code = wp_remote_retrieve_response_code( $resp );
-		if ( $code !== 200 ) {
+		if ( $code !== $expected_code ) {
 			return new WP_Error( 'sforge_http_' . $code, 'HTTP ' . $code . ' for ' . $url );
 		}
 		$html = wp_remote_retrieve_body( $resp );

@@ -4,7 +4,7 @@ Donate link: https://ko-fi.com/gunjanjaswal
 Tags: cloudflare, static-site, deploy, seo, sitemap
 Requires at least: 5.8
 Tested up to: 7.2
-Stable tag: 1.9.1
+Stable tag: 1.10.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -96,7 +96,7 @@ Cloudflare Pages is a static site hosting platform operated by Cloudflare, Inc. 
 The plugin contacts the Cloudflare Pages API on these occasions:
 
 * When you click **Test Connection** in the plugin settings. Sent: your Cloudflare API token (in the `Authorization` header), your Account ID, and your Pages project slug. Used to verify the project exists and the token has access.
-* When you click **Rebuild + Deploy Now**, or after any post/page/CPT publish/update if **Auto-deploy** is enabled (debounced). The plugin: (1) requests a short-lived upload JWT from `/pages/projects/{project}/upload-token`; (2) sends a list of SHA-256 hashes of the files in the export to `/pages/assets/check-missing` to find which files Cloudflare does not already have; (3) uploads only the missing assets (HTML, CSS, JS, images, sitemap.xml, robots.txt) to `/pages/assets/upload`; (4) POSTs a final deployment manifest + branch name to `/pages/projects/{project}/deployments`. All requests include your API token in the `Authorization: Bearer` header.
+* When you click **Full Rebuild + Deploy**, or after any post/page/CPT publish/update if **Auto-deploy** is enabled (debounced). The plugin: (1) requests a short-lived upload JWT from `/pages/projects/{project}/upload-token`; (2) sends a list of SHA-256 hashes of the files in the export to `/pages/assets/check-missing` to find which files Cloudflare does not already have; (3) uploads only the missing assets (HTML, CSS, JS, images, sitemap.xml, robots.txt) to `/pages/assets/upload`; (4) POSTs a final deployment manifest + branch name to `/pages/projects/{project}/deployments`. All requests include your API token in the `Authorization: Bearer` header.
 
 **What is NOT sent:** the plugin never sends WordPress database credentials, user passwords, post drafts, private content, settings beyond the four Cloudflare credentials, or any analytics/telemetry beacons. Only the rendered public HTML/CSS/JS/asset files that already make up your site are uploaded — the same content visitors would see.
 
@@ -120,7 +120,7 @@ You retain full ownership and control of your Cloudflare account, Pages project,
   * Create an API Token with `Account → Cloudflare Pages → Edit` permission.
   * Copy your Cloudflare Account ID.
   * Paste those values + project slug + `main` branch + your `<project>.pages.dev` URL into the plugin settings.
-  * Save → Test Connection → Rebuild + Deploy Now.
+  * Save → Test Connection → Full Rebuild + Deploy.
 
 == Frequently Asked Questions ==
 
@@ -184,7 +184,7 @@ Replace `dashboard.example.com` with your actual dashboard host. Deploy, then ad
       proxy_ssl_server_name on;
   }
 
-Verify with `curl -I https://example.com/wp-content/uploads/some-file.jpg` — it should return HTTP 200 with the image content-type. Only then tick the **Rewrite `/wp-content/` URLs** setting and **Rebuild + Deploy Now**.
+Verify with `curl -I https://example.com/wp-content/uploads/some-file.jpg` — it should return HTTP 200 with the image content-type. Only then tick the **Rewrite `/wp-content/` URLs** setting and **Full Rebuild + Deploy**.
 
 If the toggle is on but no proxy is set up, every image, theme stylesheet, and plugin script on the deployed site will return 404.
 
@@ -238,7 +238,7 @@ Save, then log in from a private/incognito window (so stale cookies don't interf
 
 **Important — keep the two settings separate.** WordPress itself lives on `dashboard.example.com`; the plugin's **Public Site URL** stays `https://example.com`. The renderer rewrites the dashboard host to the Public Site URL during export, so the deployed static site still shows clean `example.com` links. Only WordPress's own WP Address / Site Address move to the dashboard subdomain — never the plugin's Public Site URL.
 
-= Why does nothing happen when I click "Rebuild + Deploy Now"? =
+= Why does nothing happen when I click "Full Rebuild + Deploy"? =
 
 The rebuild runs on a WordPress scheduled event a few seconds after you click, so it depends on WP-Cron. You'll see `Full rebuild queued (manual).` in the log immediately, but if `DISABLE_WP_CRON` is defined or the site gets almost no traffic, the event may never fire and you won't see `Full rebuild started.`. Load any front-end page to nudge WP-Cron, or set up a real system cron hitting `wp-cron.php` every minute.
 
@@ -263,7 +263,7 @@ Almost always a missing stylesheet that "soft-404s". When a CSS file no longer e
 
 The usual culprit is Elementor's cached Google Fonts. Elementor stores them as CSS files named after your host (`wp-content/uploads/elementor/google-fonts/css/roboto-<host>.css`). If that cache was generated under a different hostname — common after a migration or when your dashboard lives on a subdomain — the old file is gone and the site serves the homepage in its place.
 
-As of 1.8.4 the plugin detects this and refuses to inline anything that comes back as HTML, so the bloat is fixed on the plugin side. To also restore the missing fonts, regenerate the cache: in WordPress go to **Elementor → Tools → Regenerate CSS & Data**. Then **Rebuild + Deploy Now**.
+As of 1.8.4 the plugin detects this and refuses to inline anything that comes back as HTML, so the bloat is fixed on the plugin side. To also restore the missing fonts, regenerate the cache: in WordPress go to **Elementor → Tools → Regenerate CSS & Data**. Then **Full Rebuild + Deploy**.
 
 = Some pages didn't render ("Render fail ... HTTP" / "Nothing rendered"). =
 
@@ -334,6 +334,9 @@ To make forms work, point them at a static-friendly endpoint: a Cloudflare Pages
 5. Sample author archive: Person + ProfilePage schema with sameAs social links.
 
 == Changelog ==
+
+= 1.10.0 =
+* New: the export now includes a real `404.html`. Without one, Cloudflare Pages treats the site as a single-page app and answers every unknown URL with the homepage and a 200 status, so broken links and old URLs look like live pages to visitors and to Google. Each full rebuild now renders a made-up URL through your theme's 404 template and saves it as `404.html` at the export root, and a partial rebuild adds it if it is missing. Cloudflare then serves it with a proper 404 status. If the 404 page cannot be rendered the rebuild logs it and carries on. On by default; untick "404 page" in Settings to turn it off.
 
 = 1.9.1 =
 * Tested and confirmed compatible with WordPress 7.1.4.
@@ -464,6 +467,9 @@ To make forms work, point them at a static-friendly endpoint: a Cloudflare Pages
 * Built-in Setup Guide page and WordPress contextual Help tabs.
 
 == Upgrade Notice ==
+
+= 1.10.0 =
+Unknown URLs on your Cloudflare Pages site now get your theme's 404 page with a real 404 status instead of the homepage. Run a full rebuild to add it straight away.
 
 = 1.9.0 =
 Adds an optional Cloudflare Pages _headers file with baseline security headers (nosniff, SAMEORIGIN, Referrer-Policy). Off by default.

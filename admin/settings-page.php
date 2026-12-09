@@ -180,6 +180,15 @@ $has_schema_seo  = $injector->schema_plugin_active();
 						</td>
 					</tr>
 					<tr>
+						<th scope="row"><?php esc_html_e( '404 page', 'staticforge-for-cloudflare-pages' ); ?></th>
+						<td>
+							<label class="sforge-cb"><input type="checkbox" name="<?php echo esc_attr( SFORGE_OPT ); ?>[export_404]" value="1" <?php checked( ! empty( $o['export_404'] ) ); ?>> <?php echo wp_kses_post( __( 'Export your theme\'s 404 page as <code>404.html</code>', 'staticforge-for-cloudflare-pages' ) ); ?></label>
+							<p class="description">
+								<?php echo wp_kses_post( __( '<strong>Default: ON.</strong> Without a top-level <code>404.html</code>, Cloudflare Pages treats the site as a single-page app and answers every unknown URL with your homepage and a <code>200 OK</code> status, so broken links look like real pages to visitors and search engines. With this on, each full rebuild renders a made-up URL through your theme\'s 404 template and ships it as <code>404.html</code>, which Cloudflare serves with a proper 404 status.', 'staticforge-for-cloudflare-pages' ) ); ?>
+							</p>
+						</td>
+					</tr>
+					<tr>
 						<th scope="row"><?php echo wp_kses_post( __( 'Rewrite <code>/wp-content/</code> URLs', 'staticforge-for-cloudflare-pages' ) ); ?></th>
 						<td>
 							<label class="sforge-cb sforge-cb-danger"><input type="checkbox" name="<?php echo esc_attr( SFORGE_OPT ); ?>[rewrite_wpcontent]" value="1" <?php checked( ! empty( $o['rewrite_wpcontent'] ) ); ?>> <?php echo wp_kses_post( __( 'Also rewrite <code>/wp-content/</code> URLs (uploads, themes, plugin assets) to the live host', 'staticforge-for-cloudflare-pages' ) ); ?></label>

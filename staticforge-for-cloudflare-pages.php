@@ -3,7 +3,7 @@
  * Plugin Name: StaticForge for Cloudflare Pages
  * Plugin URI: https://github.com/gunjanjaswal/staticforge-for-cloudflare-pages
  * Description: Auto-export the entire WordPress site (posts, pages, custom post types, archives, SEO meta) as static HTML with inlined CSS, and deploy to Cloudflare Pages on every publish/update via the Direct Upload API.
- * Version: 1.9.1
+ * Version: 1.10.0
  * Author: Gunjan Jaswal
  * Author URI: https://gunjanjaswal.me
  * License: GPLv2 or later
@@ -11,7 +11,7 @@
  * Text Domain: staticforge-for-cloudflare-pages
  * Domain Path: /languages
  * Requires at least: 5.8
- * Tested up to: 7.1
+ * Tested up to: 7.2
  * Requires PHP: 7.4
  *
  * Contact: hello@gunjanjaswal.me
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SFORGE_VERSION', '1.9.1' );
+define( 'SFORGE_VERSION', '1.10.0' );
 define( 'SFORGE_FILE', __FILE__ );
 define( 'SFORGE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SFORGE_URL', plugin_dir_url( __FILE__ ) );
@@ -108,6 +108,7 @@ add_action( 'plugins_loaded', function() {
 			'extra_paths'             => [],
 			'redirect_pages_dev'      => 1,
 			'render_origin'           => '',
+			'export_404'              => 1,
 		];
 		$defaults = array_merge( $defaults, SFORGE_Forms::default_settings() );
 		$changed = false;
@@ -166,6 +167,7 @@ register_activation_hook( __FILE__, function() {
 			'extra_paths'        => [],
 			'redirect_pages_dev' => 1,
 			'render_origin'      => '',
+			'export_404'         => 1,
 		] + SFORGE_Forms::default_settings() );
 	}
 	if ( class_exists( 'SFORGE_Dashboard_Block' ) ) {
