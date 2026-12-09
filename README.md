@@ -2,7 +2,7 @@
 
 > Auto-export your WordPress site as static HTML and deploy to Cloudflare Pages on every publish/update.
 
-[![WordPress](https://img.shields.io/badge/WordPress-5.8%E2%80%937.1.4-21759b?logo=wordpress&logoColor=white)](https://wordpress.org)
+[![WordPress](https://img.shields.io/badge/WordPress-5.8%E2%80%937.2-21759b?logo=wordpress&logoColor=white)](https://wordpress.org)
 [![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4?logo=php&logoColor=white)](https://www.php.net)
 [![Cloudflare Pages](https://img.shields.io/badge/Cloudflare%20Pages-Direct%20Upload-f38020?logo=cloudflare&logoColor=white)](https://pages.cloudflare.com)
 [![License](https://img.shields.io/badge/License-GPL--2.0%2B-success)](https://www.gnu.org/licenses/gpl-2.0.html)
