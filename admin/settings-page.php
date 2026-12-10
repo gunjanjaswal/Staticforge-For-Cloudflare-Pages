@@ -81,7 +81,7 @@ $has_schema_seo  = $injector->schema_plugin_active();
 					<tr>
 						<th scope="row"><label for="sforge_api_token"><?php esc_html_e( 'API Token', 'staticforge-for-cloudflare-pages' ); ?></label></th>
 						<td>
-							<input type="password" id="sforge_api_token" name="<?php echo esc_attr( SFORGE_OPT ); ?>[api_token]" value="<?php echo esc_attr( $o['api_token'] ?? '' ); ?>" class="regular-text code" autocomplete="new-password" />
+							<input type="password" id="sforge_api_token" name="<?php echo esc_attr( SFORGE_OPT ); ?>[api_token]" value="" class="regular-text code" autocomplete="new-password" placeholder="<?php echo ! empty( $o['api_token'] ) ? esc_attr__( 'Saved. Leave blank to keep the current token.', 'staticforge-for-cloudflare-pages' ) : ''; ?>" />
 							<p class="description"><?php echo wp_kses_post( __( 'Create at <code>My Profile &rarr; API Tokens</code>. Required permission: <code>Account &middot; Cloudflare Pages &middot; Edit</code>.', 'staticforge-for-cloudflare-pages' ) ); ?></p>
 						</td>
 					</tr>

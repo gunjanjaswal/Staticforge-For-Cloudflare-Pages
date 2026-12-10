@@ -178,6 +178,11 @@ class SFORGE_Settings {
 		$out = [];
 		$out['account_id']         = sanitize_text_field( $in['account_id'] ?? '' );
 		$out['api_token']          = sanitize_text_field( $in['api_token'] ?? '' );
+		if ( '' === $out['api_token'] ) {
+			// The saved token is never printed into the form, so a blank field keeps it.
+			$saved            = get_option( SFORGE_OPT, [] );
+			$out['api_token'] = is_array( $saved ) ? (string) ( $saved['api_token'] ?? '' ) : '';
+		}
 		$out['project_name']       = sanitize_text_field( $in['project_name'] ?? '' );
 		$out['branch']             = sanitize_text_field( $in['branch'] ?? 'main' );
 		$out['post_types']         = array_map( 'sanitize_key', (array) ( $in['post_types'] ?? [] ) );

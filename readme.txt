@@ -4,7 +4,7 @@ Donate link: https://ko-fi.com/gunjanjaswal
 Tags: cloudflare, static-site, deploy, seo, sitemap
 Requires at least: 5.8
 Tested up to: 7.2
-Stable tag: 1.10.1
+Stable tag: 1.10.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -335,6 +335,9 @@ To make forms work, point them at a static-friendly endpoint: a Cloudflare Pages
 
 == Changelog ==
 
+= 1.10.2 =
+* Security: the saved Cloudflare API token is no longer printed into the settings page. Leave the field blank to keep it, or type a new one to replace it.
+
 = 1.10.1 =
 * Security: font and upload bundling now only picks up real font and media file paths, so links in post or comment content can no longer pull other files from your server into the deploy.
 * Fix: the live activity log now filters messages the same way the page does on first load.
@@ -472,6 +475,9 @@ To make forms work, point them at a static-friendly endpoint: a Cloudflare Pages
 * Built-in Setup Guide page and WordPress contextual Help tabs.
 
 == Upgrade Notice ==
+
+= 1.10.2 =
+Security fix release. Please update.
 
 = 1.10.1 =
 Security fix release. Please update.
