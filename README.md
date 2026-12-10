@@ -6,7 +6,7 @@
 [![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4?logo=php&logoColor=white)](https://www.php.net)
 [![Cloudflare Pages](https://img.shields.io/badge/Cloudflare%20Pages-Direct%20Upload-f38020?logo=cloudflare&logoColor=white)](https://pages.cloudflare.com)
 [![License](https://img.shields.io/badge/License-GPL--2.0%2B-success)](https://www.gnu.org/licenses/gpl-2.0.html)
-[![Version](https://img.shields.io/badge/version-1.10.0-blue)](https://github.com/gunjanjaswal/staticforge-for-cloudflare-pages/releases)
+[![Version](https://img.shields.io/badge/version-1.10.1-blue)](https://github.com/gunjanjaswal/staticforge-for-cloudflare-pages/releases)
 [![Author](https://img.shields.io/badge/by-Gunjan%20Jaswal-9333ea)](https://gunjanjaswal.me)
 [![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/gunjanjaswal)
 
@@ -685,6 +685,11 @@ Free tier soft cap. Raise the **Debounce** setting from 120 to 600+ so bulk edit
 ---
 
 ## 📝 Changelog
+
+### 1.10.1
+- Security: font and upload bundling now only picks up real font and media file paths, so links in post or comment content can no longer pull other files from your server into the deploy.
+- Fix: the live activity log now filters messages the same way the page does on first load.
+- Fix: the [sforge_form] shortcode escapes its message text more strictly inside its inline script.
 
 ### 1.10.0
 - New: the export now includes a real `404.html`. Without one, Cloudflare Pages treats the site as a single-page app and answers every unknown URL with the homepage and a 200 status, so broken links and old URLs look like live pages to visitors and to Google. Each full rebuild now renders a made-up URL through your theme's 404 template and saves it as `404.html` at the export root, and a partial rebuild adds it if it is missing. Cloudflare then serves it with a proper 404 status. If the 404 page cannot be rendered the rebuild logs it and carries on. On by default; untick "404 page" in Settings to turn it off.

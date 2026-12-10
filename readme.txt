@@ -4,7 +4,7 @@ Donate link: https://ko-fi.com/gunjanjaswal
 Tags: cloudflare, static-site, deploy, seo, sitemap
 Requires at least: 5.8
 Tested up to: 7.2
-Stable tag: 1.10.0
+Stable tag: 1.10.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -335,6 +335,11 @@ To make forms work, point them at a static-friendly endpoint: a Cloudflare Pages
 
 == Changelog ==
 
+= 1.10.1 =
+* Security: font and upload bundling now only picks up real font and media file paths, so links in post or comment content can no longer pull other files from your server into the deploy.
+* Fix: the live activity log now filters messages the same way the page does on first load.
+* Fix: the [sforge_form] shortcode escapes its message text more strictly inside its inline script.
+
 = 1.10.0 =
 * New: the export now includes a real `404.html`. Without one, Cloudflare Pages treats the site as a single-page app and answers every unknown URL with the homepage and a 200 status, so broken links and old URLs look like live pages to visitors and to Google. Each full rebuild now renders a made-up URL through your theme's 404 template and saves it as `404.html` at the export root, and a partial rebuild adds it if it is missing. Cloudflare then serves it with a proper 404 status. If the 404 page cannot be rendered the rebuild logs it and carries on. On by default; untick "404 page" in Settings to turn it off.
 
@@ -467,6 +472,9 @@ To make forms work, point them at a static-friendly endpoint: a Cloudflare Pages
 * Built-in Setup Guide page and WordPress contextual Help tabs.
 
 == Upgrade Notice ==
+
+= 1.10.1 =
+Security fix release. Please update.
 
 = 1.10.0 =
 Unknown URLs on your Cloudflare Pages site now get your theme's 404 page with a real 404 status instead of the homepage. Run a full rebuild to add it straight away.

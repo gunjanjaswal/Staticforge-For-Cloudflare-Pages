@@ -375,8 +375,8 @@ JS;
 			var form = document.getElementById(<?php echo wp_json_encode( $uid ); ?>);
 			if (!form) return;
 			var status = form.querySelector('.sforge-form-status');
-			var okMsg = <?php echo wp_json_encode( $atts['success'] ); ?>;
-			var errMsg = <?php echo wp_json_encode( $atts['error'] ); ?>;
+			var okMsg = <?php echo wp_json_encode( $atts['success'], JSON_HEX_TAG ); ?>;
+			var errMsg = <?php echo wp_json_encode( $atts['error'], JSON_HEX_TAG ); ?>;
 			form.addEventListener('submit', function (e) {
 				e.preventDefault();
 				var btn = form.querySelector('button[type=submit]');

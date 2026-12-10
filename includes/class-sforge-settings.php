@@ -156,6 +156,13 @@ class SFORGE_Settings {
 				$running = true;
 			}
 		}
+		// admin.js inserts each message as HTML, so filter it the same way the
+		// server-rendered log table does.
+		foreach ( $log as $i => $entry ) {
+			if ( is_array( $entry ) ) {
+				$log[ $i ]['msg'] = wp_kses_post( (string) ( $entry['msg'] ?? '' ) );
+			}
+		}
 		wp_send_json_success( [
 			'log'     => $log,
 			'running' => $running,

@@ -147,7 +147,7 @@ class SFORGE_Renderer {
 						$clean = urldecode( $clean );
 					}
 					$path = wp_parse_url( $clean, PHP_URL_PATH );
-					if ( ! $path ) {
+					if ( ! $path || ! self::is_safe_asset_path( $path, '[A-Za-z0-9]{2,5}' ) ) {
 						continue;
 					}
 					$rel = ltrim( $path, '/' );
@@ -199,7 +199,7 @@ class SFORGE_Renderer {
 				foreach ( $m[0] as $hit ) {
 					$clean = str_replace( '\\/', '/', $hit );
 					$path  = wp_parse_url( $clean, PHP_URL_PATH );
-					if ( ! $path ) {
+					if ( ! $path || ! self::is_safe_asset_path( $path, $ext ) ) {
 						continue;
 					}
 					$rel = ltrim( $path, '/' );
@@ -209,6 +209,30 @@ class SFORGE_Renderer {
 				}
 			}
 		}
+	}
+
+	/**
+	 * True when a URL path found in rendered HTML is a plain file path ending in
+	 * the expected extension: no `.` / `..` segments (raw or percent-encoded) and
+	 * no backslashes. The matched URL text can carry a query string or fragment
+	 * that ends in a font/upload extension while the path itself points at some
+	 * other file, so the check runs on the parsed path.
+	 *
+	 * @param string $path        URL path.
+	 * @param string $ext_pattern Regex alternation for allowed extensions.
+	 * @return bool
+	 */
+	protected static function is_safe_asset_path( $path, $ext_pattern ) {
+		$decoded = rawurldecode( (string) $path );
+		if ( strpos( $decoded, '\\' ) !== false || strpos( $decoded, "\0" ) !== false ) {
+			return false;
+		}
+		foreach ( explode( '/', $decoded ) as $segment ) {
+			if ( $segment === '.' || $segment === '..' ) {
+				return false;
+			}
+		}
+		return (bool) preg_match( '#\.(?:' . $ext_pattern . ')$#i', $decoded );
 	}
 
 	/**
