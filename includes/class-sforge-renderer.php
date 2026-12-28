@@ -310,15 +310,25 @@ class SFORGE_Renderer {
 				}
 				$href = html_entity_decode( $hm[2], ENT_QUOTES );
 				$abs  = $this->absolute_url( $href, $base_url );
+				// Keep the media query, unless onload swaps it (the async-CSS trick):
+				// a <style> block would then stay on the placeholder media forever.
+				$media = '';
+				if ( preg_match( '#\smedia=([\'"])(.*?)\1#i', $tag, $mm ) && ! preg_match( '#\sonload=[^>]*media#i', $tag ) ) {
+					$media = strtolower( trim( html_entity_decode( $mm[2], ENT_QUOTES ) ) );
+				}
+				if ( 'all' === $media ) {
+					$media = '';
+				}
+				$key = $abs . '|' . $media;
 				// Already inlined this stylesheet — this is a duplicate <link>, drop it.
-				if ( isset( $seen[ $abs ] ) ) {
+				if ( isset( $seen[ $key ] ) ) {
 					return '';
 				}
 				$css = $this->fetch_css( $abs );
 				if ( is_wp_error( $css ) || $css === '' ) {
 					return $tag; // Fetch failed — leave the original <link> so the CSS still loads.
 				}
-				$seen[ $abs ] = true;
+				$seen[ $key ] = true;
 				// Resolve url() refs inside CSS to absolute URLs against the CSS file's location.
 				$css = $this->rewrite_css_urls( $css, $abs );
 				// Defensive: strip any literal `</style` sequences (case-insensitive) so a
@@ -330,7 +340,7 @@ class SFORGE_Renderer {
 				// request, so wp_enqueue_style()/wp_add_inline_style() are not applicable
 				// here. The plugin is producing a static deliverable; the only viable
 				// embed mechanism is a literal <style> tag in the output string.
-				return '<style data-sforge-from="' . esc_attr( $abs ) . '">' . $css . '</style>'; // phpcs:ignore WordPress.WP.EnqueuedResources -- Embedded into exported static HTML for Cloudflare Pages deploy; no live WP enqueue path exists.
+				return '<style data-sforge-from="' . esc_attr( $abs ) . '"' . ( '' !== $media ? ' media="' . esc_attr( $media ) . '"' : '' ) . '>' . $css . '</style>'; // phpcs:ignore WordPress.WP.EnqueuedResources -- Embedded into exported static HTML for Cloudflare Pages deploy; no live WP enqueue path exists.
 			},
 			$html
 		);
